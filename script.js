@@ -5,11 +5,14 @@ let compScoreDisplay = document.querySelector("#compScore");
 humanScore = 0;
 compScore = 0;
 
+let rpsImg = document.querySelector(".rps-img")
+let flipImg = document.querySelector(".flip")
+
 function updateHumanScore(){
     return humanScoreDisplay.textContent = "Your Score : " + humanScore;
 }
 function updateCompScore(){
-    return compScoreDisplay.textContent = "Computer Score : " + humanScore;
+    return compScoreDisplay.textContent = "Computer Score : " + compScore;
 }
 updateHumanScore();
 updateCompScore();
@@ -19,14 +22,17 @@ buttons.forEach((button) => {
     button.addEventListener("click",function humanValue(){
         humanChoice = button.id;
         console.log(humanChoice)
+        rpsImg.src = `assets/images/${button.id}.png`
         compRandom();
     })
 })
+
 function compRandom(){
     compChoice = Math.floor(Math.random()*3)
     compChoice = compChoice == 0 ? "rock" :
            compChoice == 1 ? "paper" :
            "scissors"
+    flipImg.src = `assets/images/${compChoice}.png`
     return round();
 }
 
@@ -93,8 +99,10 @@ function playGame() {
         humanScore > compScore ? 
         alert("You Won!") : alert("You Lose!");
         humanScore = 0;
+        rpsImg.src = "";
         updateHumanScore();
         compScore = 0;
+        flipImg.src = "";
         updateCompScore();
         return;
     }
