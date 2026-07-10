@@ -111,10 +111,12 @@ function playGame() {
         if(humanScore > compScore){
             resultText.textContent = "You Won!"
             resultImg.src = "assets/images/scooba-cat.gif" 
+            popup.style.backgroundColor = "rgb(117, 228, 117)"
         } 
         else{
             resultText.textContent = "You Lose!"
             resultImg.src = "assets/images/cry-cat.jpg" 
+            popup.style.backgroundColor = "rgb(228, 81, 81)"
         }
         popup.style.visibility = "visible"
         flipImg.src = "";

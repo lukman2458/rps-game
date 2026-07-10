@@ -69,19 +69,41 @@ body{
     transform: scaleX(-1);
 }
 .game-finish{
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 20px 0; 
     width: 550px;
-    height: 350px;
+    height: 360px;
     border: 1px solid black;
     border-radius: 50px;
     margin: -420px 0 0 0;
-    background-color: aliceblue;
+    /* background-color: rgb(228, 81, 81); */
     visibility: hidden;
+}
+.resultText{
+    font-family: "game";
+    font-size: 50px;
+    color: white;
+}
+.play-again{
+    border: 1px solid white;
+    color: rgb(255, 255, 255);
+    border-radius:25px;
+    background-color: rgb(0, 0, 0);
+    padding: 10px 15px;
+}
+.play-again:hover{
+    transform: scale(1.05);
+}
+.play-again:active{
+    transform: scale(0.95);
 }
 .game-finish img{
     width: 200px;
-    height: 250px;
+    height: 220px;
     border-radius: 12px;
 }
