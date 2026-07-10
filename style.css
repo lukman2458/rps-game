@@ -57,6 +57,9 @@ body{
 .rps:active{
     transform: scale(0.95);
 }
+.rps:focus{
+    outline: none;
+}
 .rps img{
     width: 50px;
 }
