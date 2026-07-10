@@ -7,6 +7,18 @@ compScore = 0;
 
 let rpsImg = document.querySelector(".rps-img")
 let flipImg = document.querySelector(".flip")
+const popup = document.querySelector(".game-finish")
+const playAgain = document.querySelector(".play-again")
+const resultText = document.querySelector(".resultText")
+const resultImg = document.querySelector(".resultImg")
+
+playAgain.addEventListener("click",() => {
+    popup.style.visibility = "hidden";
+    humanScore = 0;
+    updateHumanScore();
+    compScore = 0;
+    updateCompScore();
+})
 
 function updateHumanScore(){
     return humanScoreDisplay.textContent = "Your Score : " + humanScore;
@@ -96,14 +108,17 @@ function draw(){
 }
 function playGame() {
     if (humanScore == 5 || compScore == 5){
-        humanScore > compScore ? 
-        alert("You Won!") : alert("You Lose!");
-        humanScore = 0;
-        rpsImg.src = "";
-        updateHumanScore();
-        compScore = 0;
+        if(humanScore > compScore){
+            resultText.textContent = "You Won!"
+            resultImg.src = "assets/images/scooba-cat.gif" 
+        } 
+        else{
+            resultText.textContent = "You Lose!"
+            resultImg.src = "assets/images/cry-cat.jpg" 
+        }
+        popup.style.visibility = "visible"
         flipImg.src = "";
-        updateCompScore();
+        rpsImg.src = "";
         return;
     }
     else{

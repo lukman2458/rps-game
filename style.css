@@ -54,6 +54,9 @@ body{
 .rps:hover{
     transform: scale(1.1);
 }
+.rps:active{
+    transform: scale(0.95);
+}
 .rps img{
     width: 50px;
 }
@@ -64,4 +67,21 @@ body{
 
 .flip{
     transform: scaleX(-1);
+}
+.game-finish{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 550px;
+    height: 350px;
+    border: 1px solid black;
+    border-radius: 50px;
+    margin: -420px 0 0 0;
+    background-color: aliceblue;
+    visibility: hidden;
+}
+.game-finish img{
+    width: 200px;
+    height: 250px;
+    border-radius: 12px;
 }
