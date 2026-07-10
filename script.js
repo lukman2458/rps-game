@@ -1,8 +1,10 @@
 let humanChoice;
 let compChoice;
 let rounds = 0;
-let humanScore = 0;
-let compScore = 0;
+let humanScore = document.querySelector("#humanScore");
+let compScore = document.querySelector("#compScore");
+humanScore = 0;
+compScore = 0;
 
 const buttons = document.querySelectorAll("button")
 buttons.forEach((button) => {
@@ -21,7 +23,7 @@ function compRandom(){
 }
 
 function round(){
-    rounds += 1;
+
     if (humanChoice == "rock"){
         if (compChoice == "scissors"){
             return win();
@@ -77,9 +79,10 @@ function draw(){
    return(playGame());
 }
 function playGame() {
-    if (rounds == 5){
-        let final = humanScore > compScore ? "Congrats!, You won the game" : 
-        humanScore == compScore ? "Your game ended in a draw" : "Sorry, You lose the game"
+    if (humanScore == 5 || compScore == 5){
+        let final = humanScore > compScore ? 
+        "Congrats!, You won the game" : 
+        "Sorry, You lose the game"
         console.log(final);
         return;
     }
