@@ -3,6 +3,14 @@ let compChoice;
 let rounds = 0;
 let humanScore = 0;
 let compScore = 0;
+
+const buttons = document.querySelectorAll("button")
+buttons.forEach((button) => {
+    button.addEventListener("click",() => {
+        humanChoice = button.id;
+        console.log(humanChoice)
+    })
+})
 function compRandom(){
     compChoice = Math.floor(Math.random()*3)
     compChoice = compChoice == 0 ? "rock" :
@@ -11,7 +19,8 @@ function compRandom(){
     return compChoice;
 }
 function humanValue(){
-    humanChoice = prompt("Enter your choice : rock | paper | scissors");
+    
+    // humanChoice = prompt("Enter your choice : rock | paper | scissors"); 1
     humanChoice = humanChoice.toLowerCase();
     return humanChoice;
 }
@@ -84,6 +93,7 @@ function playGame() {
         return(round());
     }
 }
-playGame();
+
+// playGame();2
 
 
