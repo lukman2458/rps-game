@@ -5,6 +5,7 @@ let compScoreDisplay = document.querySelector("#compScore");
 humanScore = 0;
 compScore = 0;
 
+
 let rpsImg = document.querySelector(".rps-img")
 let flipImg = document.querySelector(".flip")
 const popup = document.querySelector(".game-finish")
@@ -14,6 +15,9 @@ const resultImg = document.querySelector(".resultImg")
 
 playAgain.addEventListener("click",() => {
     popup.style.visibility = "hidden";
+    buttons.forEach((button) => {
+        button.disabled = false
+        button.style.visibility = "visible"})
     humanScore = 0;
     updateHumanScore();
     compScore = 0;
@@ -30,14 +34,18 @@ updateHumanScore();
 updateCompScore();
 
 const buttons = document.querySelectorAll(".rps")
+
 buttons.forEach((button) => {
-    button.addEventListener("click",function humanValue(){
-        humanChoice = button.id;
-        console.log(humanChoice)
-        rpsImg.src = `assets/images/${button.id}.png`
-        compRandom();
+        button.addEventListener("click",function humanValue(){
+            humanChoice = button.id;
+            console.log(humanChoice)
+            rpsImg.src = `assets/images/${button.id}.png`
+                return compRandom();
+            
+        })
     })
-})
+
+
 
 function compRandom(){
     compChoice = Math.floor(Math.random()*3)
@@ -118,7 +126,10 @@ function playGame() {
             resultImg.src = "assets/images/cry-cat.jpg" 
             popup.style.backgroundColor = "rgb(228, 81, 81)"
         }
-        popup.style.visibility = "visible"
+        popup.style.visibility = "visible";
+        buttons.forEach((button) => {
+            button.disabled = true
+            button.style.visibility = "hidden"})
         flipImg.src = "";
         rpsImg.src = "";
         return;
