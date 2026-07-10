@@ -1,10 +1,18 @@
 let humanChoice;
 let compChoice;
-let rounds = 0;
-let humanScore = document.querySelector("#humanScore");
-let compScore = document.querySelector("#compScore");
+let humanScoreDisplay = document.querySelector("#humanScore");
+let compScoreDisplay = document.querySelector("#compScore");
 humanScore = 0;
 compScore = 0;
+
+function updateHumanScore(){
+    return humanScoreDisplay.textContent = "Your Score : " + humanScore;
+}
+function updateCompScore(){
+    return compScoreDisplay.textContent = "Your Score : " + humanScore;
+}
+updateHumanScore();
+updateCompScore();
 
 const buttons = document.querySelectorAll("button")
 buttons.forEach((button) => {
@@ -63,12 +71,14 @@ function round(){
 }
 function win(){
    humanScore += 1;
+   updateHumanScore();
    result = `YOU WON! ${humanChoice} beats ${compChoice} - Your Score : ${humanScore} | Computer Score : ${compScore}`
    console.log(result);
    return(playGame());
 }
 function lose(){
    compScore += 1;
+   updateCompScore();
    result = `YOU LOSE! ${compChoice} beats ${humanChoice} - Your Score : ${humanScore} | Computer Score : ${compScore}`
    console.log(result);
    return(playGame());
@@ -80,10 +90,12 @@ function draw(){
 }
 function playGame() {
     if (humanScore == 5 || compScore == 5){
-        let final = humanScore > compScore ? 
-        "Congrats!, You won the game" : 
-        "Sorry, You lose the game"
-        console.log(final);
+        humanScore > compScore ? 
+        alert("You Won!") : alert("You Lose!");
+        humanScore = 0;
+        updateHumanScore();
+        compScore = 0;
+        updateCompScore();
         return;
     }
     else{
