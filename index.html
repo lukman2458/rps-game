@@ -6,12 +6,42 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RPS</title>
     <script defer src="script.js"></script>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <button id="rock">Rock</button>
-    <button id="paper">Paper</button>
-    <button id="scissors">Scissors</button>
-    <div id="humanScore"></div>
-    <div id="compScore"></div>
+    <div class="title">Rock Paper Scissors</div>
+    <div class="up-board box">
+        <img src="assets/images/up-board.png" alt="">
+    </div>
+    <div class="main">
+        <div class="left-box">
+            <div id="humanScore" class="score"></div>
+            <img src="assets/images/rock.png" alt="">
+            <div class="options">
+                <button class="rps" id="rock">
+                    <img src="assets/images/hand-rock.png"  alt="rock"></button>
+                <button class="rps box" id="paper">
+                    <img src="assets/images/hand-paper.png"  alt="paper">
+                </button>
+                <button class="rps" id="scissors">
+                    <img src="assets/images/hand-scissors.png"  alt="scissors">
+                </button>
+            </div>
+        </div>
+        <div class="right-box">
+            <div id="compScore" class="score"></div>
+            <div class="r-paw-img">
+                <img class="flip" src="assets/images/rock.png" alt="">
+            </div>
+            <div></div>
+        </div>
+    </div>
+    <div class="down-board">
+        <img src="assets/images/down-board.png" alt="">
+    </div>
+
+    
+    
+    
 </body>
 </html>

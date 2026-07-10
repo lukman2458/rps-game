@@ -9,12 +9,12 @@ function updateHumanScore(){
     return humanScoreDisplay.textContent = "Your Score : " + humanScore;
 }
 function updateCompScore(){
-    return compScoreDisplay.textContent = "Your Score : " + humanScore;
+    return compScoreDisplay.textContent = "Computer Score : " + humanScore;
 }
 updateHumanScore();
 updateCompScore();
 
-const buttons = document.querySelectorAll("button")
+const buttons = document.querySelectorAll(".rps")
 buttons.forEach((button) => {
     button.addEventListener("click",function humanValue(){
         humanChoice = button.id;
